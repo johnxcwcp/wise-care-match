@@ -76,7 +76,6 @@ export const defaultQuestions: QuizQuestion[] = [
       { id: "3-5", label: "Dialectical Behavioural Therapy (DBT)", value: "Dialectical Behavioural Therapy (DBT)" },
       { id: "3-6", label: "Emotion Focused", value: "Emotion Focused" },
       { id: "3-7", label: "Existential", value: "Existential" },
-      { id: "3-8", label: "Gestalt", value: "Gestalt" },
       { id: "3-9", label: "Gottman", value: "Gottman" },
       { id: "3-10", label: "Internal Family Systems (IFS)", value: "Internal Family Systems (IFS)" },
       { id: "3-11", label: "Jungian", value: "Jungian" },

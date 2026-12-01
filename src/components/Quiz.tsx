@@ -16,12 +16,18 @@ import { QuizAnswers, QuizQuestion } from "@/types";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { useLocalStorage } from "@/hooks/useLocalStorage";
 import { defaultQuestions } from "@/data/defaultQuestions";
+import { Therapist } from "@/types";
+import { hasBestMatch } from "@/utils/matchTherapists";
+
+// Choices retired from the quiz; also filtered from older copies saved in the browser.
+const REMOVED_OPTIONS = ["Gestalt"];
 
 interface QuizProps {
   onComplete: (answers: QuizAnswers) => void;
+  therapists?: Therapist[];
 }
 
-const Quiz: React.FC<QuizProps> = ({ onComplete }) => {
+const Quiz: React.FC<QuizProps> = ({ onComplete, therapists = [] }) => {
   const [storedQuestions] = useLocalStorage<QuizQuestion[]>("quizQuestions", defaultQuestions);
   const [currentStep, setCurrentStep] = useState(1);
   const [isTransitioning, setIsTransitioning] = useState(false);
@@ -36,7 +42,9 @@ const Quiz: React.FC<QuizProps> = ({ onComplete }) => {
   const [availability, setAvailability] = useState<string[]>([]);
   const [sessionType, setSessionType] = useState<string>("No Preference");
   const [ageRange, setAgeRange] = useState<string>("Adults (18-65)");
-  const questions = React.useMemo(() => withLocationQuestion(storedQuestions).filter(
+  const questions = React.useMemo(() => withLocationQuestion(storedQuestions).map(
+    question => ({ ...question, options: question.options.filter(o => !REMOVED_OPTIONS.includes(o.value)) })
+  ).filter(
     question => location !== "Online" || question.fieldName !== "sessionType"
   ), [storedQuestions, location]);
   const totalSteps = questions.length;
@@ -86,24 +94,36 @@ const Quiz: React.FC<QuizProps> = ({ onComplete }) => {
     }, 160);
   };
 
+  const finish = () => {
+    trackEvent("quiz_location_selected", { location });
+    trackEvent("quiz_modality_selected", { modality: sessionType });
+    onComplete({
+      location, services, specialties, gender, modalities, availability,
+      sessionType: location === "Online" ? "Virtually" : sessionType,
+      clientType: ageRange,
+    });
+  };
+
   const nextStep = () => {
-    if (currentStep < totalSteps) {
-      goTo(currentStep + 1, "forward");
-    } else {
-      trackEvent("quiz_location_selected", { location });
-      trackEvent("quiz_modality_selected", { modality: sessionType });
-      const answers: QuizAnswers = {
-        location,
-        services,
-        specialties,
-        gender,
-        modalities,
-        availability,
-        sessionType: location === "Online" ? "Virtually" : sessionType,
-        clientType: ageRange,
-      };
-      onComplete(answers);
+    if (currentStep >= totalSteps) return finish();
+    // Answers to questions not yet reached count as "any", so we only stop early when
+    // the answers given so far already rule out every clinician.
+    const answered = new Set(questions.slice(0, currentStep).map(q => q.fieldName));
+    const partial: QuizAnswers = {
+      location,
+      services: answered.has("services") ? services : [],
+      specialties: answered.has("specialties") ? specialties : [],
+      gender: answered.has("gender") ? gender : [],
+      modalities: answered.has("modalities") ? modalities : [],
+      availability: answered.has("availability") ? availability : [],
+      sessionType: location === "Online" ? "Virtually" : answered.has("sessionType") ? sessionType : "No Preference",
+      clientType: answered.has("clientType") ? ageRange : "",
+    };
+    if (therapists.length > 0 && location && !hasBestMatch(therapists, partial)) {
+      trackEvent("quiz_early_no_match", { step: currentStep });
+      return finish();
     }
+    goTo(currentStep + 1, "forward");
   };
 
   const prevStep = () => {

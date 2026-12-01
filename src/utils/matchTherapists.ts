@@ -12,7 +12,7 @@ export interface MatchResult {
 const ALL_MODALITIES = [
   "Acceptance and Commitment (ACT)", "Adlerian", "Attachment-Based",
   "Cognitive Behavioural Therapy (CBT)", "Dialectical Behavioural Therapy (DBT)",
-  "Emotion Focused", "Existential", "Gestalt", "Gottman",
+  "Emotion Focused", "Existential", "Gottman",
   "Internal Family Systems (IFS)", "Jungian", "Mindfulness", "Narrative",
   "Person-Centred", "Psychodynamic", "Psychospiritual Care",
   "Solution-Focused", "Somatic",
@@ -68,3 +68,7 @@ export const matchTherapists = (therapists: Therapist[], answers: QuizAnswers): 
 
   return { bestMatches, otherMatches, modes };
 };
+
+/** True when at least one clinician matches every given answer. */
+export const hasBestMatch = (therapists: Therapist[], answers: QuizAnswers): boolean =>
+  matchTherapists(therapists, answers).bestMatches.length > 0;

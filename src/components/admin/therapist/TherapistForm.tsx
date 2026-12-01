@@ -37,16 +37,16 @@ const TherapistForm: React.FC<TherapistFormProps> = ({
   const modalityOptions = [
     "Acceptance and Commitment (ACT)", "Adlerian", "Attachment-Based",
     "Cognitive Behavioural Therapy (CBT)", "Dialectical Behavioural Therapy (DBT)",
-    "Emotion Focused", "Existential", "Gestalt", "Gottman",
+    "Emotion Focused", "Existential", "Gottman",
     "Internal Family Systems (IFS)", "Jungian", "Mindfulness", "Narrative", 
     "Person-Centred", "Psychodynamic", "Psychospiritual Care", 
     "Solution-Focused", "Somatic"
   ];
   const specialtyOptions = [
-    "Addiction", "ADHD", "Aging", "Anger", "Anxiety", "Coping Skills and Strategies",
+    "Addiction", "ADHD", "Aging", "Anger", "Anxiety", "Coping Skills",
     "Depression", "Eating Disorders", "Grief", "LGBTQ+ Support", "Life Transitions",
-    "Mood Disorders", "Non-Monogamy", "OCD", "Personality Disorders", "Post-Partum",
-    "Psychedelic Integration", "PTSD", "Relationship Issues", "Self Esteem", 
+    "Mood Disorders", "Non-Monogamy", "OCD", "Personality Disorders", "Postpartum",
+    "Psychedelic Integration", "PTSD", "Relationship Issues", "Self-Esteem", 
     "Self Harm", "Sex Therapy", "Spirituality", "Stress", "Suicidal Ideation", 
     "Trans & Non-Binary", "Trauma"
   ];

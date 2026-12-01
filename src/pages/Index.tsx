@@ -91,7 +91,7 @@ const Index: React.FC = () => {
               </p>
             </div> : null}
           
-          {quizCompleted && quizAnswers ? <Results matchResult={matchResult} answers={quizAnswers} onAnswersChange={setQuizAnswers} onRestartQuiz={handleRestartQuiz} /> : <Quiz onComplete={handleQuizComplete} />}
+          {quizCompleted && quizAnswers ? <Results matchResult={matchResult} answers={quizAnswers} onAnswersChange={setQuizAnswers} onRestartQuiz={handleRestartQuiz} /> : <Quiz therapists={therapists} onComplete={handleQuizComplete} />}
         </div>
 
         {/* Clinicians Video Carousel - only show when quiz is not completed */}

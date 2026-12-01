@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { eligibleModes, matchTherapists } from "./matchTherapists";
+import { eligibleModes, matchTherapists, hasBestMatch } from "./matchTherapists";
 import { mapLocationFields } from "@/lib/clinicLocations";
 import { Therapist, QuizAnswers } from "@/types";
 
@@ -153,5 +153,14 @@ d2("Not sure modality", () => {
     const t: any = { id: "dm", name: "D", gender: "Man", services: ["Individual"], specialties: ["Addiction"], modalities: [], availability: ["Weekdays"], clientTypes: ["Adults (18-65)"], sessionType: ["In-person"], inPersonLocations: ["Toronto"], onlineLocations: [], locationVerified: true };
     const r = mt2([t], { location: "Toronto", services: ["Individual"], specialties: ["Addiction"], gender: ["Man"], modalities: ["Not sure"], availability: ["Weekdays"], sessionType: "In-person", clientType: "Adults (18-65)" } as any);
     e2(r.bestMatches.map(x => x.id)).toEqual(["dm"]);
+  });
+});
+
+describe("early no-match check", () => {
+  it("is false when no clinician fits every answer given", () => {
+    expect(hasBestMatch([base({ name: "W", gender: "Woman" })], answers({ gender: ["Man"] }))).toBe(false);
+  });
+  it("treats unanswered questions as any", () => {
+    expect(hasBestMatch([base({ name: "W", inPersonLocations: ["Toronto"] })], answers({ specialties: [], availability: [], clientType: "" }))).toBe(true);
   });
 });

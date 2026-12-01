@@ -150,9 +150,9 @@ const Results: React.FC<ResultsProps> = ({ matchResult, answers, onAnswersChange
       ) : (
         <section className="mb-12 border-y border-border py-6 sm:py-8 space-y-6" aria-labelledby="fallback-heading">
           <div>
-            <h3 id="fallback-heading" className="text-2xl font-normal text-cwcp-blue mb-2">Let's find a therapist who could be a good fit.</h3>
+            <h3 id="fallback-heading" className="text-2xl font-normal text-cwcp-blue mb-2">No matching clinicians right now</h3>
             <p className="text-cwcp-darkgray">
-              We couldn't find a clinician who matches all your current preferences. You can adjust a few of your answers below to explore other available options.
+              Based on your answers, there are currently no clinicians matching your preferences. You can adjust a few of your answers below to explore other available options.
             </p>
           </div>
 
