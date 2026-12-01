@@ -21,6 +21,7 @@ export type Database = {
           question_id: string | null
           value: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           label: string
@@ -53,6 +54,7 @@ export type Database = {
           type: string
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           description?: string | null
@@ -84,6 +86,7 @@ export type Database = {
           service_value: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           display_order?: number
@@ -114,6 +117,7 @@ export type Database = {
           setting_value: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -136,6 +140,7 @@ export type Database = {
           id: string
           therapist_id: string | null
         }
+        ComputedFields: never
         Insert: {
           availability: string
           id?: string
@@ -162,6 +167,7 @@ export type Database = {
           id: string
           therapist_id: string | null
         }
+        ComputedFields: never
         Insert: {
           client_type: string
           id?: string
@@ -188,6 +194,7 @@ export type Database = {
           language: string
           therapist_id: string | null
         }
+        ComputedFields: never
         Insert: {
           id?: string
           language: string
@@ -214,6 +221,7 @@ export type Database = {
           modality: string
           therapist_id: string | null
         }
+        ComputedFields: never
         Insert: {
           id?: string
           modality: string
@@ -240,6 +248,7 @@ export type Database = {
           service: string
           therapist_id: string | null
         }
+        ComputedFields: never
         Insert: {
           id?: string
           service: string
@@ -266,6 +275,7 @@ export type Database = {
           session_type: string
           therapist_id: string | null
         }
+        ComputedFields: never
         Insert: {
           id?: string
           session_type: string
@@ -292,6 +302,7 @@ export type Database = {
           specialty_addiction: string
           therapist_id: string | null
         }
+        ComputedFields: never
         Insert: {
           specialty: string
           specialty_addiction?: string
@@ -332,6 +343,7 @@ export type Database = {
           pronouns: string | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           bio?: string | null
           booking_link?: string | null
@@ -379,6 +391,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
