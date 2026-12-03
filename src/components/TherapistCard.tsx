@@ -41,7 +41,7 @@ const TherapistCard: React.FC<TherapistCardProps> = ({ therapist, modes, locatio
 
   return (
     <>
-      <div className="bg-card rounded-2xl shadow-elegant overflow-hidden border border-border transition-colors duration-300 hover:border-foreground/30">
+      <div className="bg-card rounded-[24px] shadow-elegant overflow-hidden border border-border/60 transition-all duration-300 ease-out hover:-translate-y-1 hover:border-foreground/20">
         <div className="p-5 sm:p-7">
           <div className="flex flex-col sm:flex-row gap-6">
             <div className="flex-shrink-0">

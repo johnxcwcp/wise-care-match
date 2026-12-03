@@ -76,17 +76,21 @@ const Index: React.FC = () => {
     setQuizAnswers(null);
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
-  return <div className="min-h-screen flex flex-col bg-background">
+  return <div className="min-h-screen flex flex-col">
       <SEOHead />
       <Header />
       
       <main className="flex-1">
-        <div className="max-w-7xl mx-auto px-4 py-8">
-          {!quizCompleted ? <div className="mb-8 text-center max-w-3xl mx-auto">
-              <h1 className="text-4xl font-normal text-cwcp-green mb-4">
+        <div className="max-w-7xl mx-auto px-4 pt-12 pb-10 sm:pt-20">
+          {!quizCompleted ? <div className="mb-10 text-center max-w-3xl mx-auto animate-fade-in">
+              <span className="eyebrow-pill mb-6">
+                <span className="h-1.5 w-1.5 rounded-full bg-cwcp-green" aria-hidden="true" />
+                Takes about 2 minutes
+              </span>
+              <h1 className="text-4xl sm:text-6xl leading-[1.05] font-normal text-cwcp-green mb-5">
                 Explore Therapist Options With Ease
               </h1>
-              <p className="text-cwcp-darkgray text-lg mb-8">
+              <p className="text-cwcp-darkgray text-lg sm:text-xl max-w-xl mx-auto">
                 Answer a few questions to help us recommend you a therapist for your needs.
               </p>
             </div> : null}
@@ -95,7 +99,7 @@ const Index: React.FC = () => {
         </div>
 
         {/* Clinicians Video Carousel - only show when quiz is not completed */}
-        {!quizCompleted && <div className="border-t border-border bg-card">
+        {!quizCompleted && <div className="border-t border-border/60 bg-card/60 backdrop-blur-sm">
             <CliniciansVideoCarousel therapists={therapists} />
           </div>}
       </main>

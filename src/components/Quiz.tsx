@@ -224,7 +224,7 @@ const Quiz: React.FC<QuizProps> = ({ onComplete, therapists = [] }) => {
     <div className="max-w-3xl mx-auto px-0 sm:px-4 py-4 quiz-container">
       <QuizHeader currentStep={currentStep} totalSteps={totalSteps} />
       
-      <div className="bg-card border border-border/70 p-5 sm:p-8 rounded-2xl shadow-elegant overflow-hidden">
+      <div className="bg-card/90 backdrop-blur-xl border border-border/60 p-5 sm:p-10 rounded-[28px] shadow-elegant max-w-4xl mx-auto overflow-hidden">
         {/* Navigation buttons, top right */}
         <div className="flex justify-end gap-2 mb-4">
           <Button

@@ -66,11 +66,16 @@
     @apply border-border;
   }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground antialiased;
+    background-image:
+      radial-gradient(60rem 30rem at 50% -10rem, hsl(var(--cwcp-green) / 0.10), transparent 70%),
+      radial-gradient(40rem 24rem at 100% 0%, hsl(var(--foreground) / 0.03), transparent 70%);
+    background-attachment: fixed;
     font-family: 'Jost', sans-serif;
     font-weight: 400;
-    letter-spacing: 0;
+    letter-spacing: -0.005em;
   }
+  h1, h2, h3 { letter-spacing: -0.025em; }
 
   h1, h2, h3, h4, h5, h6, strong, b,
   button, input, select, textarea, label {
@@ -157,7 +162,7 @@
 
 /* Enhanced shadows */
 .shadow-elegant {
-  box-shadow: 0 4px 18px hsl(var(--foreground) / 0.04);
+  box-shadow: 0 1px 1px hsl(var(--foreground) / 0.03), 0 8px 24px -8px hsl(var(--foreground) / 0.08), 0 24px 48px -24px hsl(var(--foreground) / 0.10);
 }
 
 .shadow-sophisticated {
@@ -170,11 +175,15 @@
 
 @layer components {
   .option-card {
-    @apply cursor-pointer rounded-2xl border border-border bg-card px-5 py-4 transition-colors duration-200 hover:border-foreground/50;
+    @apply cursor-pointer rounded-2xl border border-border/80 bg-card px-5 py-4 transition-all duration-300 ease-out hover:-translate-y-0.5 hover:border-foreground/25 hover:shadow-[0_10px_30px_-12px_hsl(var(--foreground)/0.18)] active:translate-y-0 active:scale-[0.99];
   }
 
   .option-card.selected {
-    @apply border-foreground bg-secondary;
+    @apply border-foreground bg-secondary shadow-[0_0_0_1px_hsl(var(--foreground)),0_10px_30px_-14px_hsl(var(--foreground)/0.25)];
+  }
+
+  .eyebrow-pill {
+    @apply inline-flex items-center gap-2 rounded-full border border-border/80 bg-card/70 px-3.5 py-1.5 text-xs uppercase tracking-[0.14em] text-muted-foreground backdrop-blur;
   }
 }
 
