@@ -83,7 +83,7 @@ const Index: React.FC = () => {
       <main className="flex-1">
         <div className="max-w-7xl mx-auto px-4 pt-14 pb-16 sm:pt-24">
           {!quizCompleted ? <div className="mb-12 text-center max-w-5xl mx-auto animate-fade-in">
-              <h1 className="text-3xl sm:text-4xl lg:text-5xl leading-[1.1] tracking-[-0.035em] font-normal text-cwcp-green mb-4 sm:whitespace-nowrap">
+              <h1 className="text-[clamp(18px,5.6vw,24px)] sm:text-[34px] lg:text-[44px] leading-[1.1] tracking-[-0.035em] font-normal text-cwcp-green mb-4 whitespace-nowrap">
                 Explore Therapist Options With Ease
               </h1>
               <p className="text-cwcp-darkgray text-lg sm:text-xl max-w-xl mx-auto">
