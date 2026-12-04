@@ -68,8 +68,10 @@
   body {
     @apply bg-background text-foreground antialiased;
     background-image:
-      radial-gradient(60rem 30rem at 50% -10rem, hsl(var(--cwcp-green) / 0.10), transparent 70%),
-      radial-gradient(40rem 24rem at 100% 0%, hsl(var(--foreground) / 0.03), transparent 70%);
+      radial-gradient(50rem 28rem at 15% -8rem, hsl(var(--cwcp-green) / 0.16), transparent 70%),
+      radial-gradient(44rem 26rem at 90% 4rem, hsl(190 70% 60% / 0.08), transparent 70%),
+      radial-gradient(hsl(var(--foreground) / 0.05) 1px, transparent 1px);
+    background-size: auto, auto, 22px 22px;
     background-attachment: fixed;
     font-family: 'Jost', sans-serif;
     font-weight: 400;
@@ -174,12 +176,26 @@
 }
 
 @layer components {
+  .glass-nav {
+    background: hsl(var(--card) / 0.72);
+    backdrop-filter: blur(20px) saturate(160%);
+    -webkit-backdrop-filter: blur(20px) saturate(160%);
+    border: 1px solid hsl(var(--border) / 0.7);
+    box-shadow: 0 1px 0 hsl(0 0% 100% / 0.6) inset, 0 10px 30px -12px hsl(var(--foreground) / 0.15);
+  }
+  .quiz-surface {
+    position: relative;
+    background: linear-gradient(180deg, hsl(var(--card)), hsl(var(--card) / 0.92));
+    backdrop-filter: blur(24px);
+    border: 1px solid hsl(var(--border) / 0.6);
+    box-shadow: 0 1px 0 hsl(0 0% 100%) inset, 0 2px 4px hsl(var(--foreground) / 0.03), 0 30px 80px -30px hsl(var(--foreground) / 0.22), 0 0 0 8px hsl(var(--card) / 0.45);
+  }
   .option-card {
-    @apply cursor-pointer rounded-2xl border border-border/80 bg-card px-5 py-4 transition-all duration-300 ease-out hover:-translate-y-0.5 hover:border-foreground/25 hover:shadow-[0_10px_30px_-12px_hsl(var(--foreground)/0.18)] active:translate-y-0 active:scale-[0.99];
+    @apply cursor-pointer rounded-[20px] border border-border/70 bg-card px-5 py-4 transition-all duration-300 ease-out hover:-translate-y-0.5 hover:border-foreground/25 hover:shadow-[0_10px_30px_-12px_hsl(var(--foreground)/0.18)] active:translate-y-0 active:scale-[0.99];
   }
 
   .option-card.selected {
-    @apply border-foreground bg-secondary shadow-[0_0_0_1px_hsl(var(--foreground)),0_10px_30px_-14px_hsl(var(--foreground)/0.25)];
+    @apply border-foreground bg-card shadow-[0_0_0_1px_hsl(var(--foreground)),0_10px_30px_-14px_hsl(var(--foreground)/0.25)];
   }
 
   .eyebrow-pill {

@@ -81,13 +81,9 @@ const Index: React.FC = () => {
       <Header />
       
       <main className="flex-1">
-        <div className="max-w-7xl mx-auto px-4 pt-12 pb-10 sm:pt-20">
-          {!quizCompleted ? <div className="mb-10 text-center max-w-3xl mx-auto animate-fade-in">
-              <span className="eyebrow-pill mb-6">
-                <span className="h-1.5 w-1.5 rounded-full bg-cwcp-green" aria-hidden="true" />
-                Takes about 2 minutes
-              </span>
-              <h1 className="text-4xl sm:text-6xl leading-[1.05] font-normal text-cwcp-green mb-5">
+        <div className="max-w-7xl mx-auto px-4 pt-14 pb-16 sm:pt-24">
+          {!quizCompleted ? <div className="mb-12 text-center max-w-5xl mx-auto animate-fade-in">
+              <h1 className="text-3xl sm:text-4xl lg:text-5xl leading-[1.1] tracking-[-0.035em] font-normal text-cwcp-green mb-4 sm:whitespace-nowrap">
                 Explore Therapist Options With Ease
               </h1>
               <p className="text-cwcp-darkgray text-lg sm:text-xl max-w-xl mx-auto">
