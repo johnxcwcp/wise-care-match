@@ -65,6 +65,9 @@
   * {
     @apply border-border;
   }
+  html {
+    font-family: 'Jost', sans-serif;
+  }
   body {
     @apply bg-background text-foreground antialiased;
     background-image:

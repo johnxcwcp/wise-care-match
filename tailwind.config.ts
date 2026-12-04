@@ -19,6 +19,9 @@ export default {
     },
     extend: {
       fontFamily: {
+        sans: ['Jost', 'sans-serif'],
+        serif: ['Jost', 'sans-serif'],
+        mono: ['Jost', 'sans-serif'],
         jost: ['Jost', 'sans-serif'],
       },
       fontWeight: {
