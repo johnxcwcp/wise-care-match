@@ -2,7 +2,7 @@
 import React from "react";
 import Logo from "./Logo";
 import SocialMediaLinks from "./SocialMediaLinks";
-import markAsset from "@/assets/cwcp-mark.png.asset.json";
+import markAsset from "@/assets/cwcp-header-mark.png.asset.json";
 
 const Header: React.FC = () => {
   return (
