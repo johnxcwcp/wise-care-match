@@ -2,15 +2,17 @@
 import React from "react";
 import Logo from "./Logo";
 import SocialMediaLinks from "./SocialMediaLinks";
+import markAsset from "@/assets/cwcp-mark.png.asset.json";
 
 const Header: React.FC = () => {
   return (
-    <header className="sticky top-3 z-40 px-3 sm:top-4 sm:px-4">
-      <div className="glass-nav max-w-6xl mx-auto pl-4 pr-2 py-2 rounded-full flex items-center justify-between gap-4">
-        <div className="flex items-center gap-4">
-          <Logo 
-            src="https://ukapxotdkjkqgarwehva.supabase.co/storage/v1/object/public/assets/cwcp_logo.png"
-            className="h-10 w-auto" 
+    <header className="sticky top-0 z-40 w-full">
+      <div className="glass-nav w-full flex items-center justify-between gap-4 px-4 py-2 sm:px-6">
+        <div className="flex items-center gap-3">
+          <Logo
+            src={markAsset.url}
+            alt="CWCP logo"
+            className="h-9 w-9 shrink-0 rounded-[22%] object-cover"
           />
           <a href="/" className="text-2xl font-normal flex items-center">
             {/* Hide the subtitle on mobile screens */}
