@@ -2,7 +2,7 @@
 import React from "react";
 import Logo from "./Logo";
 import SocialMediaLinks from "./SocialMediaLinks";
-import markAsset from "@/assets/cwcp-header-mark.png.asset.json";
+
 
 const Header: React.FC = () => {
   return (
@@ -10,7 +10,7 @@ const Header: React.FC = () => {
       <div className="glass-nav w-full flex items-center justify-between gap-4 px-4 py-2 sm:px-6">
         <div className="flex items-center gap-3">
           <Logo
-            src={markAsset.url}
+            src="/cwcp-header-mark.png"
             alt="CWCP logo"
             className="h-9 w-9 shrink-0 rounded-[22%] object-cover"
           />
